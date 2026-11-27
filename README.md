@@ -2,6 +2,7 @@
 Developed an SAP Fiori application featuring a List Report and Object Page to display Bill Document data. 
 The List Report provides an overview of Bill Document Header records, with navigation to a detailed Object Page comprising two sections (facets): Header and Item.
 The Header section presents the master data of the selected Bill Document, while the Item section displays its associated transactional records. 
+![SAP RAP Billing Document Management](images/billing-management-overview.png)
 
 Technical implementation:
 1. Interface/Basic CDS Views: I first created two root interface CDS views, one for Header and another
