@@ -1,0 +1,62 @@
+managed implementation in class zbp_i_bill_header_basic unique;
+strict ( 2 );
+
+define behavior for ZI_BILL_HEADER_BASIC //alias <alias_name>
+persistent table ztable_bill_hd
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) BillId;
+
+  association _item { create; }
+
+  mapping for ZTABLE_BILL_HD
+  {
+      BillId     = bill_id;
+      BillType   = bill_type;
+      BillDate   = bill_date;
+      CustomerId = customer_id;
+      NetAmount  = net_amount;
+      Currency   = currency;
+      SalesOrg   = sales_org;
+      CreatedBy = created_by;
+      CreateDat = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZI_BILL_ITEM_BASIC
+persistent table ZTABLE_BILL_ITEM
+lock dependent by _header
+authorization dependent by _header
+{
+  update;
+  delete;
+
+  field ( readonly : update, mandatory : create ) BillId, ItemNo;
+
+  association _header;
+
+  mapping for ZTABLE_BILL_ITEM
+  {
+    BillId      = bill_id;
+    ItemNo      = item_no;
+    MaterialId  = material_id;
+    Description = description;
+    Quantity    = quantity;
+    ItemAmount  = item_amount;
+    Currency    = currency;
+    Uom         = uom;
+    CreatedBy = created_by;
+      CreateDat = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+  }
+}
