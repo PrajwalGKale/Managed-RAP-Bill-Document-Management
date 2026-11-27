@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for bill header on projection'
+define service ZC_UI_BILL_HEADER {
+  expose zc_billheader_PROJ as BillingDocumentHeader;
+  expose ZC_BILL_ITEM_PROJ  as BillingDocumentItem;
+}
